@@ -48,7 +48,7 @@ flowchart LR
     UI --> Compare
   end
 
-  subgraph Hosting["Next.js application / intended Vercel host"]
+  subgraph Hosting["Next.js application / Vercel deployment"]
     Estimate[POST /api/estimate]
     ScenarioAPI[GET POST /api/scenarios<br/>owner-filtered list and save]
     DeleteAPI[DELETE /api/scenarios/id<br/>owner-checked]
@@ -86,13 +86,13 @@ Saved scenario listing and deletion are limited to the browser holding the scena
 
 ## 6. Application locations
 
-- **Frontend:** `src/app`, `src/components`
-- **Backend/API:** Next.js Route Handlers in `src/app/api` and `src/app/health`
-- **Database:** Neon PostgreSQL through `src/lib/db.ts`
-- **Persistent scenario storage:** `saved_scenarios` JSONB fields
+- **Frontend:** Next.js pages and components in `src/app` and `src/components`, served by Vercel
+- **Backend/API:** Next.js Route Handlers in `src/app/api` and `src/app/health`, running in the same Vercel application
+- **Database:** Existing Neon PostgreSQL database through `src/lib/db.ts`
+- **Persistent scenario storage:** Neon PostgreSQL `saved_scenarios` JSONB fields
 - **Temporary estimate storage:** browser `sessionStorage`
 - **File/object storage:** none
-- **Target hosting:** Vercel is the intended host; deployment is not verified until a live URL is supplied below.
+- **Deployment:** CloudWise is deployed on Vercel, with its Next.js frontend pages and backend API routes running in the same application.
 
 ## 7. Service models
 
@@ -114,7 +114,7 @@ The source uses open-source Next.js/React packages and can be configured for pro
 
 ## 10. Scaling toward 800 users
 
-The estimator accepts user counts through 800 and above, but user count is not a measured concurrency or load test. The intended web host can scale request handling within its plan limits; Neon connection, compute, storage, and request limits still apply. A production plan should be selected from measured usage, not this simulator's fictional rates.
+The estimator accepts user counts through 800 and above, but user count is not a measured concurrency or load test. The Vercel-hosted application can scale request handling within its plan limits; Neon connection, compute, storage, and request limits still apply. A production plan should be selected from measured usage, not this simulator's fictional rates.
 
 ## 11. Likely bottlenecks
 
@@ -179,21 +179,21 @@ Malformed workload JSON returns 400; invalid workload data returns 422. Missing 
 
 ## 15. Live demo
 
-**[ADD THE ACTUAL DEPLOYED DEMO URL BEFORE SUBMISSION]**
+[https://cloudwise-jet.vercel.app/](https://cloudwise-jet.vercel.app/)
 
 ## 16. Health endpoint
 
-`[ADD THE DEPLOYED DEMO URL]/health`
+[https://cloudwise-jet.vercel.app/health](https://cloudwise-jet.vercel.app/health)
 
 Local: `http://localhost:3000/health`
 
 ## 17. GitHub repository
 
-**[ADD THE ACTUAL PUBLIC REPOSITORY URL BEFORE SUBMISSION]**
+[https://github.com/TusharChaudhary-tcc/CloudWise](https://github.com/TusharChaudhary-tcc/CloudWise)
 
 ## 18. Demonstration video
 
-**[ADD THE ACTUAL DEMO VIDEO URL BEFORE SUBMISSION]**
+**Pending:** Add the actual demonstration video URL before submission.
 
 ## 19. Declaration of individual work
 
