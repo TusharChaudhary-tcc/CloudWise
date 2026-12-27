@@ -39,45 +39,41 @@ The cost model reports compute, storage, and transfer separately. Estimates are 
 ```mermaid
 flowchart LR
   subgraph Browser["User browser"]
-    User[User]
-    UI[CloudWise Next.js UI]
-    Session[(sessionStorage<br/>temporary estimate result)]
-    Compare[Compare owned scenarios]
+    User["User"]
+    UI["Next.js frontend"]
+    Session["Browser sessionStorage - temporary estimate data"]
+    Compare["Saved scenario comparison"]
     User --> UI
     UI --> Session
     UI --> Compare
   end
 
-  subgraph Hosting["Next.js application / Vercel deployment"]
-    Estimate[POST /api/estimate]
-    ScenarioAPI[GET POST /api/scenarios<br/>owner-filtered list and save]
-    DeleteAPI[DELETE /api/scenarios/id<br/>owner-checked]
-    DetailAPI[GET /api/scenarios/id<br/>public share read]
-    DetailPage[/scenario/id<br/>public share page]
-    Health[GET /health]
-    Calc[Shared validation and cost engine]
-    Recs[Recommendation engine]
-    Elasticity[24-hour elasticity simulation]
-    Owner[HttpOnly owner cookie<br/>SHA-256 hash stored]
+  subgraph Vercel["Next.js application deployed on Vercel"]
+    Estimate["POST /api/estimate"]
+    ScenarioAPI["GET and POST /api/scenarios"]
+    ScenarioDetail["GET /api/scenarios/id"]
+    ScenarioDelete["DELETE /api/scenarios/id"]
+    Health["GET /health"]
+    Calc["Shared validation and calculation engine"]
+    Recs["Recommendation engine"]
+    Elasticity["24-hour elasticity simulation"]
+    Owner["HttpOnly owner cookie - SHA-256 hash stored"]
     Estimate --> Calc
     Calc --> Recs
     Calc --> Elasticity
     ScenarioAPI --> Calc
     ScenarioAPI --> Owner
-    DeleteAPI --> Owner
+    ScenarioDelete --> Owner
   end
 
-  Neon[(Neon PostgreSQL<br/>saved_scenarios)]
+  Neon["Neon Serverless PostgreSQL - saved_scenarios"]
   UI --> Estimate
   UI --> ScenarioAPI
-  UI --> DeleteAPI
-  UI --> DetailAPI
-  UI --> DetailPage
+  UI --> ScenarioDetail
+  UI --> ScenarioDelete
   ScenarioAPI --> Neon
-  DeleteAPI --> Neon
-  DetailAPI --> Neon
-  DetailPage --> Neon
-  Health --> Hosting
+  ScenarioDetail --> Neon
+  ScenarioDelete --> Neon
 ```
 
 ![CloudWise architecture diagram](docs/cloudwise-architecture.png)
