@@ -80,7 +80,9 @@ flowchart LR
   Health --> Hosting
 ```
 
-`src/app` contains pages and Route Handlers; `src/components` contains the UI; `src/lib` contains shared calculations, recommendation rules, and server-side database/ownership helpers. Neon stores saved scenarios in JSONB columns in `saved_scenarios`. Estimate results between `/estimate` and `/results` use browser `sessionStorage`; they are not persistent database records. There is no separate file or object-storage service. The application does not provision IaaS, PaaS, or SaaS resources.
+![CloudWise architecture diagram](docs/cloudwise-architecture.png)
+
+The frontend pages and backend Route Handlers are deployed together as one Next.js application on Vercel. `src/app` contains pages and Route Handlers; `src/components` contains the UI; `src/lib` contains shared calculations, recommendation rules, and server-side database/ownership helpers. Neon Serverless PostgreSQL hosts persistent saved scenarios in JSONB columns in `saved_scenarios`. Estimate results between `/estimate` and `/results` use browser `sessionStorage` as temporary client-side data; they are not persistent database records. No separate cloud file or object storage service is used. The application does not provision IaaS, PaaS, or SaaS resources.
 
 Saved scenario listing and deletion are limited to the browser holding the scenario-owner cookie. Only its SHA-256 hash is stored in Neon. Public `/scenario/{id}` links remain read-only. Older records with no owner hash remain in the database and can be opened by a known share URL, but do not appear in an owner's list and cannot be deleted through the owner API. Clearing the browser's cookies loses access to its owned-scenario list; it does not delete those records.
 
@@ -88,7 +90,7 @@ Saved scenario listing and deletion are limited to the browser holding the scena
 
 - **Frontend:** Next.js pages and components in `src/app` and `src/components`, served by Vercel
 - **Backend/API:** Next.js Route Handlers in `src/app/api` and `src/app/health`, running in the same Vercel application
-- **Database:** Existing Neon PostgreSQL database through `src/lib/db.ts`
+- **Database:** Existing Neon Serverless PostgreSQL database through `src/lib/db.ts`
 - **Persistent scenario storage:** Neon PostgreSQL `saved_scenarios` JSONB fields
 - **Temporary estimate storage:** browser `sessionStorage`
 - **File/object storage:** none
@@ -193,12 +195,16 @@ Local: `http://localhost:3000/health`
 
 ## 18. Demonstration video
 
-**Pending:** Add the actual demonstration video URL before submission.
+[Unlisted YouTube demonstration video](https://youtu.be/l5MnwsAZoyw)
 
-## 19. Declaration of individual work
+## 19. Architecture diagram
+
+[View the CloudWise architecture diagram](docs/cloudwise-architecture.png)
+
+## 20. Declaration of individual work
 
 **Student confirmation required:** Before submission, confirm and complete the hackathon's individual-work declaration. Do not submit this statement as confirmed until it accurately describes your contribution and complies with the event rules.
 
-## 20. AI tools used
+## 21. AI tools used
 
 GitHub Copilot was used for coding assistance, debugging, and documentation support. The student is responsible for reviewing, understanding, testing, and verifying the submitted source and calculations. Update this section if any other AI tools were used.
